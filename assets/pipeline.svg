@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 430" font-family="Pretendard, 'Noto Sans KR', 'Malgun Gothic', Arial, sans-serif">
+  <rect width="1040" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Section labels -->
+  <text x="20" y="32" font-size="15" font-weight="700" fill="#0f172a">Training</text>
+  <text x="20" y="300" font-size="15" font-weight="700" fill="#0f172a">Evaluation</text>
+  <line x1="20" y1="268" x2="1020" y2="268" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- 1. Pretrained -->
+  <rect x="20" y="52" width="180" height="120" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="110" y="82" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">① COCO 사전학습</text>
+  <text x="110" y="108" font-size="13" fill="#334155" text-anchor="middle">YOLO26s</text>
+  <text x="110" y="130" font-size="12" fill="#64748b" text-anchor="middle">검출 헤드 →</text>
+  <text x="110" y="148" font-size="12" fill="#64748b" text-anchor="middle">사람 1클래스로 교체</text>
+
+  <!-- 2. Data -->
+  <rect x="240" y="52" width="180" height="120" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="330" y="82" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">② CrowdHuman</text>
+  <text x="330" y="108" font-size="13" fill="#334155" text-anchor="middle">학습 5,000장</text>
+  <text x="330" y="130" font-size="12" fill="#64748b" text-anchor="middle">장당 평균 약 23명</text>
+  <text x="330" y="148" font-size="12" fill="#64748b" text-anchor="middle">실제 머리 박스 제공</text>
+
+  <!-- 3. Degradation -->
+  <rect x="460" y="40" width="300" height="200" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="610" y="68" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">③ 오프라인 열화 증강 (각 p = 0.5)</text>
+  <g font-size="12.5" fill="#1e293b">
+    <rect x="478" y="82" width="264" height="30" rx="6" fill="#dbeafe"/>
+    <text x="490" y="102" font-weight="700">머리 위치 모자이크</text>
+    <text x="730" y="102" text-anchor="end" fill="#475569">사람별 80% · 3~8블록</text>
+    <rect x="478" y="118" width="264" height="30" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="490" y="138">저해상도</text>
+    <text x="730" y="138" text-anchor="end" fill="#475569">0.3~0.6배 축소·복원</text>
+    <rect x="478" y="154" width="264" height="30" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="490" y="174">가우시안 블러</text>
+    <text x="730" y="174" text-anchor="end" fill="#475569">커널 3 · 5 · 7</text>
+    <rect x="478" y="190" width="264" height="30" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="490" y="210">JPEG 압축</text>
+    <text x="730" y="210" text-anchor="end" fill="#475569">품질 15~45</text>
+  </g>
+
+  <!-- 4. Fine-tune -->
+  <rect x="800" y="52" width="220" height="120" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <text x="910" y="82" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">④ 전체 미세조정</text>
+  <text x="910" y="106" font-size="12.5" fill="#334155" text-anchor="middle">백본 포함 모든 층 재학습</text>
+  <text x="910" y="127" font-size="12" fill="#64748b" text-anchor="middle">1280px · batch 16 · 30 epoch</text>
+  <text x="910" y="147" font-size="12" fill="#64748b" text-anchor="middle">AdamW lr 0.002 · best val mAP50</text>
+
+  <!-- arrows top -->
+  <line x1="200" y1="112" x2="236" y2="112" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="420" y1="112" x2="456" y2="112" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+  <line x1="760" y1="112" x2="796" y2="112" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+
+  <!-- arrow down to eval -->
+  <path d="M910,172 L910,312" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+
+  <!-- Eval boxes -->
+  <g>
+    <rect x="20" y="316" width="230" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="135" y="344" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">MOT20 (181장)</text>
+    <text x="135" y="368" font-size="12" fill="#475569" text-anchor="middle">실제 밀집 감시 영상 · 장당 141명</text>
+    <text x="135" y="388" font-size="12" fill="#475569" text-anchor="middle">원본 + 합성 열화 (복합 조건)</text>
+
+    <rect x="270" y="316" width="230" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="385" y="344" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">AI Hub CCTV</text>
+    <text x="385" y="368" font-size="12" fill="#475569" text-anchor="middle">실제 얼굴 비식별화 영상</text>
+    <text x="385" y="388" font-size="12" fill="#475569" text-anchor="middle">서면·동래 1,410 · 자갈치 700</text>
+
+    <rect x="520" y="316" width="230" height="94" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="635" y="344" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">CrowdHuman val</text>
+    <text x="635" y="368" font-size="12" fill="#475569" text-anchor="middle">1,000장 · 열화 종류별 분석</text>
+    <text x="635" y="388" font-size="12" fill="#475569" text-anchor="middle">+ 배경 모자이크 8,734개 (지름길 학습)</text>
+
+    <rect x="790" y="316" width="230" height="94" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="905" y="344" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">결과</text>
+    <text x="905" y="368" font-size="12.5" fill="#0f172a" text-anchor="middle">MOT20 mAP50 0.607 → 0.902</text>
+    <text x="905" y="388" font-size="12.5" fill="#0f172a" text-anchor="middle">복합 열화 0.485 → 0.883 · ~50 FPS</text>
+  </g>
+</svg>

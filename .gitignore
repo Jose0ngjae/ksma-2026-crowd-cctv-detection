@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+# Models / data
+weights/
+*.pt
+*.pth
+*.onnx
+datasets/
+runs/
+
+# Local manuscripts
+*.docx
+*.hwp
+*.hwpx
+*.pptx
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
